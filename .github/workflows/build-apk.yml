@@ -17,9 +17,14 @@ jobs:
 
       - name: Unzip Android project if present
         run: |
-          for z in HARAZI-DIGITAL-ACADEMY*-Android-APK.zip; do
-            if [ -f "$z" ]; then unzip -o "$z"; fi
+          ls -la
+          for z in *.zip; do
+            if [ -f "$z" ]; then
+              echo "Unzipping: $z"
+              unzip -o "$z"
+            fi
           done
+          ls -la
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
